@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Interativo | Otimização 100</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Neutral & Amber -->
+    <!-- Application Structure Plan: SPA com navegação por abas para as 3 Fases (Configuração, Execução, Análise) do workflow. A 'Fase 1' e 'Fase 2B' usam checklists interativos (JS) para rastreamento de progresso. A 'Fase 2A' usa uma grade visual de plano semanal. A 'Fase 3' usa cartões de KPI e agora inclui uma seção de Próximos Passos, removendo a menção à garantia. Esta estrutura foi escolhida para transformar um documento estático em uma ferramenta de gerenciamento de tarefas prática e motivacional para a equipe. -->
+    <!-- Visualization & Content Choices: [Tarefas da Fase 1/2B -> Objetivo: Rastrear -> Checklist Interativo (HTML/JS) -> Interação: Click toggle 'concluído' -> Justificativa: Transforma um checklist estático em uma ferramenta de progresso]; [Plano de Stories -> Objetivo: Organizar -> Grade Visual (HTML/Grid) -> Interação: N/A -> Justificativa: Mais acionável do que a tabela de frequência original]; [Métricas Fase 3 -> Objetivo: Informar -> Cartões de KPI (HTML/Tailwind) -> Interação: N/A -> Justificativa: Destaca as métricas-chave a serem monitoradas.] -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f6f2; 
+            color: #3f3b3b;
+        }
+        .nav-link {
+            cursor: pointer;
+            padding: 0.75rem 1.25rem;
+            border-bottom: 3px solid transparent;
+            transition: border-color 0.3s, color 0.3s;
+            font-weight: 500;
+        }
+        .nav-link.active {
+            border-color: #f59e0b; 
+            color: #f59e0b; 
+            font-weight: 700;
+        }
+        .nav-link:not(.active):hover {
+            color: #7c7676;
+        }
+        
+        .sub-nav-link {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            background-color: #e5e7eb;
+            color: #4b5563;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .sub-nav-link.active {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+        
+        .task-card {
+            transition: opacity 0.3s, transform 0.3s;
+            border-left-width: 4px;
+        }
+        
+        .task-card.completed {
+            opacity: 0.6;
+        }
+        
+        .task-card.completed .task-title {
+            text-decoration: line-through;
+        }
+        
+        .task-checkbox {
+            cursor: pointer;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            border: 2px solid #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        .task-checkbox .check-icon {
+            display: none;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .task-card.completed .task-checkbox {
+            background-color: #10b981;
+            border-color: #10b981;
+        }
+        
+        .task-card.completed .check-icon {
+            display: block;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-[#d97706]">Workflow Interativo: Otimização 100</h1>
+            <p class="text-lg text-gray-700 mt-2">
+                <strong>Objetivo Central:</strong> Aumentar em 50% a eficácia das redes sociais para pedidos de delivery.
+            </p>
+        </header>
+
+        <nav class="flex justify-center border-b border-gray-300 mb-8">
+            <button class="nav-link active" data-target="fase1-section">Fase 1: Configuração</button>
+            <button class="nav-link" data-target="fase2-section">Fase 2: Execução</button>
+            <button class="nav-link" data-target="fase3-section">Fase 3: Análise</button>
+        </nav>
+
+        <main id="content-container">
+
+            <section id="fase1-section">
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                    <h2 class="text-2xl font-bold text-[#d97706] mb-4">Fase 1: Configuração e Alinhamento (Dia 1)</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Esta fase garante que a "vitrine" do Bombar esteja impecável e pronta para converter visitantes em clientes. Marque as tarefas como concluídas para acompanhar o progresso.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="task-card bg-white p-4 shadow-sm rounded-lg flex items-center space-x-4 border-l-amber-500">
+                        <div class="task-checkbox" data-task="1.1">
+                            <span class="check-icon">✔</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="task-title font-bold text-gray-800">1.1 Otimização da Bio (Foco na Conversão)</h3>
+                            <p class="text-sm text-gray-600">Incluir o diferencial competitivo e uma CTA clara.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card bg-white p-4 shadow-sm rounded-lg flex items-center space-x-4 border-l-amber-500">
+                        <div class="task-checkbox" data-task="1.2">
+                            <span class="check-icon">✔</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="task-title font-bold text-gray-800">1.2 Revisão de Destaques</h3>
+                            <p class="text-sm text-gray-600">Garantir ordem correta e capas visuais alinhadas (Cardápio, Horário, Localização).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card bg-white p-4 shadow-sm rounded-lg flex items-center space-x-4 border-l-amber-500">
+                        <div class="task-checkbox" data-task="1.3">
+                            <span class="check-icon">✔</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="task-title font-bold text-gray-800">1.3 Padronização Visual</h3>
+                            <p class="text-sm text-gray-600">Aplicar paleta de cores definida para os próximos 7 posts.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card bg-white p-4 shadow-sm rounded-lg flex items-center space-x-4 border-l-amber-500">
+                        <div class="task-checkbox" data-task="1.4">
+                            <span class="check-icon">✔</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="task-title font-bold text-gray-800">1.4 Definição de Hashtags</h3>
+                            <p class="text-sm text-gray-600">Distribuir 3 hashtags locais e 3 de nicho para uso em TODOS os posts.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card bg-white p-4 shadow-sm rounded-lg flex items-center space-x-4 border-l-green-500">
+                        <div class="task-checkbox" data-task="1.5">
+                            <span class="check-icon">✔</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="task-title font-bold text-gray-800">1.5 Treinamento de Vendas no Direct</h3>
+                            <p class="text-sm text-gray-600">Apresentar o "Checklist de Vendas no Direct" para a equipe de atendimento.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fase2-section" class="hidden">
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                    <h2 class="text-2xl font-bold text-[#d97706] mb-4">Fase 2: Execução de Conteúdo (Dias 2-7)</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Esta fase foca em gerar desejo, urgência e prova social, atacando diretamente a eficácia de Reels e Stories.
+                    </p>
+                </div>
+                
+                <div class="flex justify-center space-x-4 mb-6">
+                    <button class="sub-nav-link active" data-target="fase2-stories">A. Stories Diários</button>
+                    <button class="sub-nav-link" data-target="fase2-reels">B. Produção de Reels</button>
+                </div>
+
+                <div id="fase2-stories">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">Plano de Stories (Frequência e Venda)</h3>
+                    <div class="overflow-x-auto bg-white rounded-lg shadow-sm">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-100 border-b border-gray-300">
+                                <tr>
+                                    <th class="p-4 font-semibold">Frequência</th>
+                                    <th class="p-4 font-semibold">Tipo de Conteúdo</th>
+                                    <th class="p-4 font-semibold">Ação da Equipe</th>
+                                    <th class="p-4 font-semibold">Objetivo</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-4 font-medium text-amber-700">Diário (Manhã)</td>
+                                    <td class="p-4">Rotina & Bastidores</td>
+                                    <td class="p-4">Postar o preparo do dia (ingredientes, higiene).</td>
+                                    <td class="p-4">Humanização e Confiança.</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-4 font-medium text-amber-700">Diário (Tarde)</td>
+                                    <td class="p-4">Interação Vendedora</td>
+                                    <td class="p-4">Usar Enquetes ("Qual pedir hoje?"). **Linkar para MenuDino.**</td>
+                                    <td class="p-4">Engajamento e Preferência.</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-4 font-medium text-amber-700">Diário (Noite)</td>
+                                    <td class="p-4">Oferta e Urgência</td>
+                                    <td class="p-4">Usar sticker de Contagem Regressiva ou Oferta Relâmpago.</td>
+                                    <td class="p-4">Venda e Urgência (F.O.M.O.).</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="p-4 font-medium text-amber-700">2x na Semana</td>
+                                    <td class="p-4">Prova Social (Repost)</td>
+                                    <td class="p-4">Repostar fotos/Stories de clientes, marcando e agradecendo.</td>
+                                    <td class="p-4">Confiança e Validação.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="fase2-reels" class="hidden">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">Produção de Reels (Kit "Food Porn")</h3>
+                    <p class="text-center text-gray-700 mb-6">Meta: produzir e postar 2 Reels de altíssima qualidade visual baseados no BÔNUS #1.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="task-card bg-white p-4 shadow-sm rounded-lg flex items-center space-x-4 border-l-blue-500">
+                            <div class="task-checkbox" data-task="2.1">
+                                <span class="check-icon">✔</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="task-title font-bold text-gray-800">2.1 Gravação do Reel #1</h3>
+                                <p class="text-sm text-gray-600">Foco no Smash Burger (preparo, queijo derretendo). Usar música em alta.</p>
+                            </div>
+                        </div>
+                        <div class="task-card bg-white p-4 shadow-sm rounded-lg flex items-center space-x-4 border-l-blue-500">
+                            <div class="task-checkbox" data-task="2.2">
+                                <span class="check-icon">✔</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="task-title font-bold text-gray-800">2.2 Gravação do Reel #2</h3>
+                                <p class="text-sm text-gray-600">Foco em item adicional (batata, molho) ou montagem de combo apetitoso.</p>
+                            </div>
+                        </div>
+                        <div class="task-card bg-white p-4 shadow-sm rounded-lg flex items-center space-x-4 border-l-blue-500">
+                            <div class="task-checkbox" data-task="2.3">
+                                <span class="check-icon">✔</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="task-title font-bold text-gray-800">2.3 Publicação dos Reels</h3>
+                                <p class="text-sm text-gray-600">Postar nos dias [Dia 3] e [Dia 5]. Usar hashtags padronizadas e texto do roteiro.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fase3-section" class="hidden">
+                <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                    <h2 class="text-2xl font-bold text-[#d97706] mb-4">Fase 3: Análise de Resultados (Dia 7)</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Ao final do 7º dia, vamos coletar estas informações para medir o sucesso do teste. Estas são as nossas métricas-chave (KPIs).
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-green-500">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">KPI 1: Conversão no Direct</h3>
+                        <p class="text-gray-700 mb-3">Contagem de quantos DMs viraram pedidos (antes vs. depois).</p>
+                        <p class="font-semibold text-sm text-green-700">Objetivo: Medir a eficácia do Treinamento de Vendas.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-blue-500">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">KPI 2: Cliques nos Stories</h3>
+                        <p class="text-gray-700 mb-3">Analisar Visualizações vs. Cliques no link do MenuDino.</p>
+                        <p class="font-semibold text-sm text-blue-700">Objetivo: Medir a eficácia do Roteiro de 7 Dias.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-purple-500">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">KPI 3: Engajamento em Reels</h3>
+                        <p class="text-gray-700 mb-3">Comparar visualizações e salvamentos dos Reels #1 e #2 com a média anterior.</p>
+                        <p class="font-semibold text-sm text-purple-700">Objetivo: Medir o potencial viral do Kit "Food Porn".</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border-t-4 border-gray-500">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">KPI 4: Feedback da Equipe</h3>
+                        <p class="text-gray-700 mb-3">Reunião rápida para coletar percepções sobre a facilidade de executar o novo workflow.</p>
+                        <p class="font-semibold text-sm text-gray-700">Objetivo: Ajustar o processo para o futuro plano mensal.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-green-50 border border-green-300 text-green-800 p-6 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold text-center mb-4">Próximos Passos e Reconhecimento</h3>
+                    <p class="text-center text-lg leading-relaxed">
+                        Após a coleta e análise dos KPIs, o Professor definirá as metas de vendas para o próximo ciclo, e a equipe será reconhecida pelo sucesso na execução do plano. Nossa missão é manter e ampliar o nível de excelência alcançado!
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main > section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = e.target.getAttribute('data-target');
+                    
+                    sections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.remove('hidden');
+                        } else {
+                            section.classList.add('hidden');
+                        }
+                    });
+                    
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    e.target.classList.add('active');
+                });
+            });
+
+            const subNavLinks = document.querySelectorAll('.sub-nav-link');
+            const fase2Sections = {
+                'fase2-stories': document.getElementById('fase2-stories'),
+                'fase2-reels': document.getElementById('fase2-reels')
+            };
+
+            subNavLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = e.target.getAttribute('data-target');
+                    
+                    Object.values(fase2Sections).forEach(section => section.classList.add('hidden'));
+                    if (fase2Sections[targetId]) {
+                        fase2Sections[targetId].classList.remove('hidden');
+                    }
+                    
+                    subNavLinks.forEach(nav => nav.classList.remove('active'));
+                    e.target.classList.add('active');
+                });
+            });
+
+            const taskCheckboxes = document.querySelectorAll('.task-checkbox');
+            
+            taskCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('click', function(e) {
+                    const taskCard = e.currentTarget.closest('.task-card');
+                    if (taskCard) {
+                        taskCard.classList.toggle('completed');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
